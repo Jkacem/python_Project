@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+
+# Raw data: too large / license concerns. Document download in README instead
+data/raw/
+data/processed/
+*.csv
+*.csv.gz
+*.zip
+*.xlsx
