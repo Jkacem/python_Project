@@ -24,3 +24,20 @@ def add_deal_features(deals: pd.DataFrame) -> pd.DataFrame:
     out["close_month"] = out["close_date"].dt.to_period("M")
     out["price_ratio"] = (out["close_value"] / out["sales_price"]).where(out["is_won"])
     return out
+
+
+
+
+def win_rate_by(deals: pd.DataFrame, group_col: str) -> pd.DataFrame:
+    """Closed deals, won deals, win rate and won revenue for each value of group_col."""
+    closed = deals[deals["is_closed"]]
+    return (
+        closed.groupby(group_col, observed=True)
+        .agg(
+            closed_deals=("is_won", "size"),
+            won_deals=("is_won", "sum"),
+            win_rate=("is_won", "mean"),
+            revenue_usd=("close_value", "sum"),
+        )
+        .sort_values("win_rate", ascending=False)
+    )
